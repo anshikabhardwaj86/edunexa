@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 64" width="250" height="64" role="img" aria-label="EduNexa">
+  <title>EduNexa</title>
+  <path d="M32 44 C25 39 15 38 7 41 L7 54 C15 51 25 52 32 57 Z" fill="#0B1F4B"/>
+  <path d="M32 44 C39 39 49 38 57 41 L57 54 C49 51 39 52 32 57 Z" fill="#2563EB"/>
+  <polygon points="32,7 12,20 32,33 52,20" fill="#2563EB" fill-opacity="0.12" stroke="#2563EB" stroke-width="2.5" stroke-linejoin="round"/>
+  <g stroke="#2563EB" stroke-width="2" stroke-linecap="round"><line x1="32" y1="7" x2="32" y2="33"/><line x1="12" y1="20" x2="52" y2="20"/><line x1="32" y1="33" x2="32" y2="43"/></g>
+  <g fill="#0B1F4B"><circle cx="32" cy="7" r="3.6"/><circle cx="12" cy="20" r="3.6"/><circle cx="52" cy="20" r="3.6"/><circle cx="32" cy="33" r="3.6"/></g>
+  <circle cx="32" cy="20" r="3" fill="#2563EB"/>
+  <text x="76" y="43" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif" font-size="32" font-weight="800" letter-spacing="-0.8"><tspan fill="#0B1F4B">Edu</tspan><tspan fill="#2563EB">Nexa</tspan></text>
+</svg>

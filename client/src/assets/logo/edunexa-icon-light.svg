@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="EduNexa icon">
+  <title>EduNexa</title>
+  <path d="M32 44 C25 39 15 38 7 41 L7 54 C15 51 25 52 32 57 Z" fill="#FFFFFF"/>
+  <path d="M32 44 C39 39 49 38 57 41 L57 54 C49 51 39 52 32 57 Z" fill="#60A5FA"/>
+  <polygon points="32,7 12,20 32,33 52,20" fill="#FFFFFF" fill-opacity="0.12" stroke="#93C5FD" stroke-width="2.5" stroke-linejoin="round"/>
+  <g stroke="#93C5FD" stroke-width="2" stroke-linecap="round"><line x1="32" y1="7" x2="32" y2="33"/><line x1="12" y1="20" x2="52" y2="20"/><line x1="32" y1="33" x2="32" y2="43"/></g>
+  <g fill="#FFFFFF"><circle cx="32" cy="7" r="3.6"/><circle cx="12" cy="20" r="3.6"/><circle cx="52" cy="20" r="3.6"/><circle cx="32" cy="33" r="3.6"/></g>
+  <circle cx="32" cy="20" r="3" fill="#60A5FA"/>
+</svg>
