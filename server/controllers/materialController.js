@@ -1,3 +1,4 @@
+import { notifyCourseStudents } from "../services/notificationService.js";
 import path from "path";
 import Course from "../models/Course.js";
 import ApiError from "../utils/ApiError.js";
@@ -37,6 +38,13 @@ export const addMaterial = async (req, res) => {
   await course.save();
 
   const added = course.materials[course.materials.length - 1];
+    await notifyCourseStudents(course._id, {
+    type: "material",
+    title: `New material in ${course.title}`,
+    message: added.title,
+    link: `/student/courses/${course._id}`,
+  });
+
   res.status(201).json({ success: true, material: formatMaterial(added) });
 };
 

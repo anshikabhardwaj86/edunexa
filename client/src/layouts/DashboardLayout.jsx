@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
 import { Menu, X, LogOut, ChevronsLeft, ChevronsRight, ChevronDown, UserCircle } from "lucide-react";
 import Logo from "../components/Logo";
+import Avatar from "../components/Avatar";
+import NotificationBell from "../components/NotificationBell";
 import useAuth from "../hooks/useAuth";
 import { sidebarLinks } from "../utils/navConfig";
 import { dashboardPath } from "../utils/roles";
@@ -123,44 +125,46 @@ export default function DashboardLayout() {
             <Menu size={22} />
           </button>
 
-          <div ref={menuRef} className="relative ml-auto">
-            <button
-              onClick={() => setMenuOpen(!menuOpen)}
-              className="flex items-center gap-2 rounded-xl px-2 py-1.5 hover:bg-slate-100"
-              aria-haspopup="menu"
-              aria-expanded={menuOpen}
-            >
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-royal font-bold text-white">
-                {user?.name?.charAt(0).toUpperCase()}
-              </span>
-              <span className="hidden text-left sm:block">
-                <span className="block text-sm font-semibold leading-tight text-brand-navy">{user?.name}</span>
-                <span className="block text-xs capitalize text-slate-500">{user?.role}</span>
-              </span>
-              <ChevronDown size={16} className="text-slate-500" />
-            </button>
+          <div className="ml-auto flex items-center gap-2">
+            <NotificationBell />
 
-            {menuOpen && (
-              <div className="absolute right-0 mt-2 w-56 rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg">
-                <div className="border-b border-slate-100 px-3 py-2">
-                  <p className="truncate text-sm font-semibold text-brand-navy">{user?.name}</p>
-                  <p className="truncate text-xs text-slate-500">{user?.email}</p>
+            <div ref={menuRef} className="relative">
+              <button
+                onClick={() => setMenuOpen(!menuOpen)}
+                className="flex items-center gap-2 rounded-xl px-2 py-1.5 hover:bg-slate-100"
+                aria-haspopup="menu"
+                aria-expanded={menuOpen}
+              >
+                <Avatar name={user?.name || ""} src={user?.profileImage} size={36} />
+                <span className="hidden text-left sm:block">
+                  <span className="block text-sm font-semibold leading-tight text-brand-navy">{user?.name}</span>
+                  <span className="block text-xs capitalize text-slate-500">{user?.role}</span>
+                </span>
+                <ChevronDown size={16} className="text-slate-500" />
+              </button>
+
+              {menuOpen && (
+                <div className="absolute right-0 mt-2 w-56 rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg">
+                  <div className="border-b border-slate-100 px-3 py-2">
+                    <p className="truncate text-sm font-semibold text-brand-navy">{user?.name}</p>
+                    <p className="truncate text-xs text-slate-500">{user?.email}</p>
+                  </div>
+                  <Link
+                    to={`${base}/profile`}
+                    onClick={() => setMenuOpen(false)}
+                    className="mt-1 flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-50"
+                  >
+                    <UserCircle size={16} /> My profile
+                  </Link>
+                  <button
+                    onClick={handleLogout}
+                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-50"
+                  >
+                    <LogOut size={16} /> Logout
+                  </button>
                 </div>
-                <Link
-                  to={`${base}/profile`}
-                  onClick={() => setMenuOpen(false)}
-                  className="mt-1 flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-50"
-                >
-                  <UserCircle size={16} /> My profile
-                </Link>
-                <button
-                  onClick={handleLogout}
-                  className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-50"
-                >
-                  <LogOut size={16} /> Logout
-                </button>
-              </div>
-            )}
+              )}
+            </div>
           </div>
         </header>
 

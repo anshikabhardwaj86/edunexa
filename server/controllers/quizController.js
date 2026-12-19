@@ -1,3 +1,4 @@
+import { notifyCourseStudents } from "../services/notificationService.js";
 import Course from "../models/Course.js";
 import Enrollment from "../models/Enrollment.js";
 import Quiz from "../models/Quiz.js";
@@ -165,6 +166,13 @@ export const createQuiz = async (req, res) => {
   });
 
   await quiz.populate(POPULATE);
+    await notifyCourseStudents(course._id, {
+    type: "quiz",
+    title: `New quiz: ${quiz.title}`,
+    message: `${quiz.course.title}. ${quiz.duration} minutes, ${quiz.totalMarks} marks.`,
+    link: `/student/quizzes/${quiz._id}`,
+  });
+
   res.status(201).json({ success: true, quiz: formatFullQuiz(quiz) });
 };
 

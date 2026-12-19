@@ -41,7 +41,14 @@ export const thumbnailUpload = makeUploader({
   label: "JPG, PNG or WEBP",
   field: "thumbnail",
 });
-
+// Profile picture: JPG, PNG or WEBP, up to 2 MB
+export const avatarUpload = makeUploader({
+  folder: "avatars",
+  allowed: IMAGE_TYPES,
+  maxSize: 2 * 1024 * 1024,
+  label: "JPG, PNG or WEBP",
+  field: "avatar",
+});
 // Study material: PDF, up to 10 MB
 export const materialUpload = makeUploader({
   folder: "materials",

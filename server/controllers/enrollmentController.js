@@ -1,3 +1,4 @@
+import { notifyUsers } from "../services/notificationService.js";
 import Course from "../models/Course.js";
 import Enrollment from "../models/Enrollment.js";
 import ApiError from "../utils/ApiError.js";
@@ -42,13 +43,20 @@ const buildProgress = (enrollment, course) => {
 
 // POST /api/enrollments  (student)
 export const enroll = async (req, res) => {
-  const course = await Course.findById(req.body.courseId).select("_id");
+  const course = await Course.findById(req.body.courseId).select("title teacher");
   if (!course) throw new ApiError(404, "Course not found.");
 
   const existing = await Enrollment.exists({ student: req.user._id, course: course._id });
   if (existing) throw new ApiError(409, "You are already enrolled in this course.");
 
   await Enrollment.create({ student: req.user._id, course: course._id });
+    await notifyUsers([course.teacher], {
+    type: "enrollment",
+    title: "New student enrolled",
+    message: `${req.user.name} enrolled in ${course.title}.`,
+    link: `/teacher/courses/${course._id}/students`,
+  });
+
   res.status(201).json({ success: true, message: "Enrolled successfully." });
 };
 

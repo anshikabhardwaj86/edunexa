@@ -15,7 +15,7 @@ export default function ForgotPassword() {
     const message = validateEmail(email);
     setError(message);
     if (message) return;
-    // Real reset emails are not connected yet (see the note after Phase 3).
+    // Demo only: password reset by email is not enabled in this version.
     setSubmitted(true);
   };
 
@@ -33,8 +33,8 @@ export default function ForgotPassword() {
         <div className="text-center">
           <h2 className="text-lg font-bold text-brand-navy">Request recorded (demo)</h2>
           <p className="mt-2 text-sm text-slate-600">
-            Password reset emails are not connected yet, so nothing was sent to{" "}
-            <span className="font-medium">{email}</span>. This will work once the backend is ready.
+            Password reset emails are not enabled in this version, so nothing was sent to{" "}
+            <span className="font-medium">{email}</span>. Please ask an administrator to reset your password.
           </p>
           <button
             onClick={() => setSubmitted(false)}

@@ -4,7 +4,7 @@ import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
 import connectDB from "./config/db.js";
-import { THUMBNAILS_DIR } from "./config/paths.js";
+import { THUMBNAILS_DIR, AVATARS_DIR } from "./config/paths.js";
 import healthRoutes from "./routes/healthRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
@@ -17,6 +17,7 @@ import assignmentRoutes from "./routes/assignmentRoutes.js";
 import submissionRoutes from "./routes/submissionRoutes.js";
 import quizRoutes from "./routes/quizRoutes.js";
 import recommendationRoutes from "./routes/recommendationRoutes.js";
+import notificationRoutes from "./routes/notificationRoutes.js";
 import { notFound, errorHandler } from "./middleware/errorMiddleware.js";
 
 const app = express();
@@ -38,6 +39,7 @@ if (process.env.NODE_ENV !== "production") app.use(morgan("dev"));
 // Uploaded files (random file names, no directory listing)
 // Only thumbnails are public. PDF notes are served by a protected route.
 app.use("/uploads/thumbnails", express.static(THUMBNAILS_DIR, { index: false, dotfiles: "ignore" }));
+app.use("/uploads/avatars", express.static(AVATARS_DIR, { index: false, dotfiles: "ignore" }));
 // Routes
 app.use("/api/health", healthRoutes);
 app.use("/api/auth", authRoutes);
@@ -51,6 +53,7 @@ app.use("/api/assignments", assignmentRoutes);
 app.use("/api/submissions", submissionRoutes);
 app.use("/api/quizzes", quizRoutes);
 app.use("/api/recommendations", recommendationRoutes);
+app.use("/api/notifications", notificationRoutes);
 
 // Error handling (must come last)
 app.use(notFound);

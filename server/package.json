@@ -8,7 +8,9 @@
     "dev": "nodemon server.js",
     "start": "node server.js",
     "seed:admin": "node utils/seedAdmin.js",
-    "seed:categories": "node utils/seedCategories.js"
+    "seed:categories": "node utils/seedCategories.js",
+    "test": "node --test",
+    "test:access": "node --test tests/access.integration.js"
   },
   "keywords": [],
   "author": "",

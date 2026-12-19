@@ -1,3 +1,4 @@
+import { notifyCourseStudents } from "../services/notificationService.js";
 import Submission from "../models/Submission.js";
 import path from "path";
 import Assignment from "../models/Assignment.js";
@@ -130,6 +131,13 @@ export const createAssignment = async (req, res) => {
   });
 
   await assignment.populate(POPULATE);
+    await notifyCourseStudents(course._id, {
+    type: "assignment",
+    title: `New assignment: ${assignment.title}`,
+    message: `${assignment.course.title}. Due ${assignment.deadline.toDateString()}.`,
+    link: `/student/assignments/${assignment._id}`,
+  });
+
   res.status(201).json({ success: true, assignment: formatAssignment(assignment) });
 };
 

@@ -1,3 +1,4 @@
+import Avatar from "../../components/Avatar";
 import { useEffect, useState } from "react";
 import { Plus, Search, Pencil, Trash2 } from "lucide-react";
 import toast from "react-hot-toast";
@@ -125,9 +126,7 @@ export default function ManageUsers({ role }) {
                   <tr key={u.id} className="hover:bg-slate-50/60">
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-50 font-bold text-brand-royal">
-                          {u.name.charAt(0).toUpperCase()}
-                        </span>
+                         <Avatar name={u.name} src={u.profileImage} size={36} />
                         <span className="font-semibold text-brand-navy">{u.name}</span>
                       </div>
                     </td>

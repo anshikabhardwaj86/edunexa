@@ -1,3 +1,5 @@
+import { notifyUsers } from "../services/notificationService.js";
+import deleteUpload from "../utils/deleteUpload.js";
 import User from "../models/User.js";
 import ApiError from "../utils/ApiError.js";
 import generateToken from "../utils/generateToken.js";
@@ -11,6 +13,13 @@ export const register = async (req, res) => {
   if (exists) throw new ApiError(409, "An account with this email already exists.");
 
   const user = await User.create({ name, email, password, role: "student" });
+
+    await notifyUsers([user._id], {
+    type: "welcome",
+    title: "Welcome to EduNexa!",
+    message: "Browse the courses and enroll in one to start learning.",
+    link: "/student/explore",
+  });
 
   res.status(201).json({ success: true, token: generateToken(user._id), user: formatUser(user) });
 };
@@ -64,4 +73,27 @@ export const changePassword = async (req, res) => {
   await user.save();
 
   res.json({ success: true, message: "Password updated successfully." });
+};
+// PUT /api/auth/avatar  (any logged-in user uploads a profile photo)
+export const updateAvatar = async (req, res) => {
+  if (!req.file) throw new ApiError(400, "Choose an image to upload.");
+
+  const oldPhoto = req.user.profileImage;
+  req.user.profileImage = `/uploads/avatars/${req.file.filename}`;
+  await req.user.save();
+
+  // Remove the replaced photo only after the new one is saved
+  await deleteUpload(oldPhoto);
+
+  res.json({ success: true, user: formatUser(req.user) });
+};
+
+// DELETE /api/auth/avatar  (remove the profile photo)
+export const removeAvatar = async (req, res) => {
+  const oldPhoto = req.user.profileImage;
+  req.user.profileImage = "";
+  await req.user.save();
+  await deleteUpload(oldPhoto);
+
+  res.json({ success: true, user: formatUser(req.user) });
 };

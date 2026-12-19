@@ -1,3 +1,5 @@
+import Notification from "../models/Notification.js";
+import deleteUpload from "../utils/deleteUpload.js";
 import { removeSubmissions, removeQuizResults } from "../utils/cascade.js";
 import Enrollment from "../models/Enrollment.js";
 import Course from "../models/Course.js";
@@ -105,5 +107,7 @@ export const deleteUser = async (req, res) => {
   await Enrollment.deleteMany({ student: user._id }); // remove their enrollments too
   await removeSubmissions({ student: user._id }); // and their submissions
   await removeQuizResults({ student: user._id }); // and their quiz results
+  await deleteUpload(user.profileImage); // and their profile photo
+  await Notification.deleteMany({ user: user._id }); // and their notifications
   res.json({ success: true, message: "User deleted." });
 };

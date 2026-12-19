@@ -26,7 +26,6 @@ export const protect = async (req, res, next) => {
   if (!user || !user.isActive) {
     throw new ApiError(401, "Account not found or deactivated.");
   }
-
   req.user = user;
   next();
 };

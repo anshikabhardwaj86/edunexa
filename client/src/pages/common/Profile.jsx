@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import toast from "react-hot-toast";
-import { Lock } from "lucide-react";
+import { Lock, Camera } from "lucide-react";
 import FormInput from "../../components/FormInput";
+import Avatar from "../../components/Avatar";
 import useAuth from "../../hooks/useAuth";
 import api from "../../services/api";
 import getErrorMessage from "../../utils/getErrorMessage";
@@ -11,8 +12,14 @@ import { validateName, validateNewPassword, validateConfirmPassword } from "../.
 const textareaClass =
   "w-full rounded-xl border border-slate-300 px-4 py-2.5 outline-none focus:border-brand-royal focus:ring-2 focus:ring-brand-royal/20";
 
+const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
+const MAX_IMAGE_SIZE = 2 * 1024 * 1024;
+
 export default function Profile() {
   const { user, updateUser } = useAuth();
+  const fileInputRef = useRef(null);
+
+  const [photoBusy, setPhotoBusy] = useState(false);
 
   const [profile, setProfile] = useState({ name: user?.name || "", bio: user?.bio || "" });
   const [profileError, setProfileError] = useState("");
@@ -21,6 +28,46 @@ export default function Profile() {
   const [pw, setPw] = useState({ currentPassword: "", newPassword: "", confirmPassword: "" });
   const [pwErrors, setPwErrors] = useState({});
   const [savingPw, setSavingPw] = useState(false);
+
+  const handlePhoto = async (e) => {
+    const picked = e.target.files?.[0];
+    if (!picked) return;
+
+    if (!IMAGE_TYPES.includes(picked.type)) {
+      toast.error("Choose a JPG, PNG or WEBP image.");
+    } else if (picked.size > MAX_IMAGE_SIZE) {
+      toast.error("The image must be 2 MB or smaller.");
+    } else {
+      const body = new FormData();
+      body.append("avatar", picked);
+
+      setPhotoBusy(true);
+      try {
+        const { data } = await api.put("/auth/avatar", body);
+        updateUser(data.user);
+        toast.success("Profile photo updated.");
+      } catch (err) {
+        toast.error(getErrorMessage(err));
+      } finally {
+        setPhotoBusy(false);
+      }
+    }
+
+    if (fileInputRef.current) fileInputRef.current.value = ""; // so the same file can be chosen again
+  };
+
+  const removePhoto = async () => {
+    setPhotoBusy(true);
+    try {
+      const { data } = await api.delete("/auth/avatar");
+      updateUser(data.user);
+      toast.success("Profile photo removed.");
+    } catch (err) {
+      toast.error(getErrorMessage(err));
+    } finally {
+      setPhotoBusy(false);
+    }
+  };
 
   const saveProfile = async (e) => {
     e.preventDefault();
@@ -75,11 +122,10 @@ export default function Profile() {
     <div className="mx-auto max-w-4xl">
       <h1 className="text-3xl font-bold tracking-tight text-brand-navy">My profile</h1>
 
-      <div className="mt-6 flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-brand-royal text-2xl font-bold text-white">
-          {user?.name?.charAt(0).toUpperCase()}
-        </span>
-        <div>
+      <div className="mt-6 flex flex-wrap items-center gap-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <Avatar name={user?.name || ""} src={user?.profileImage} size={80} />
+
+        <div className="min-w-0 flex-1">
           <p className="text-lg font-bold text-brand-navy">{user?.name}</p>
           <p className="text-sm text-slate-600">{user?.email}</p>
           <p className="mt-1 text-xs text-slate-500">
@@ -88,6 +134,34 @@ export default function Profile() {
             </span>{" "}
             Member since {formatDate(user?.createdAt)}
           </p>
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            onChange={handlePhoto}
+            className="hidden"
+            aria-label="Choose a profile photo"
+          />
+          <button
+            onClick={() => fileInputRef.current?.click()}
+            disabled={photoBusy}
+            className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-brand-navy hover:bg-slate-50 disabled:opacity-60"
+          >
+            <Camera size={16} /> {photoBusy ? "Working..." : "Change photo"}
+          </button>
+          {user?.profileImage && (
+            <button
+              onClick={removePhoto}
+              disabled={photoBusy}
+              className="text-sm font-semibold text-slate-500 hover:text-red-600 disabled:opacity-60"
+            >
+              Remove photo
+            </button>
+          )}
+          <p className="text-xs text-slate-400">JPG, PNG or WEBP, up to 2 MB</p>
         </div>
       </div>
 

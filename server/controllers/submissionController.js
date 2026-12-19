@@ -1,3 +1,4 @@
+import { notifyUsers } from "../services/notificationService.js";
 import path from "path";
 import Assignment from "../models/Assignment.js";
 import Enrollment from "../models/Enrollment.js";
@@ -26,7 +27,7 @@ const formatSubmission = (s) => ({
 export const submitAssignment = async (req, res) => {
   const { assignmentId, submissionText = "" } = req.body;
 
-  const assignment = await Assignment.findById(assignmentId).select("deadline course");
+  const assignment = await Assignment.findById(assignmentId).select("deadline course title teacher");
   if (!assignment) throw new ApiError(404, "Assignment not found.");
 
   const enrolled = await Enrollment.exists({ student: req.user._id, course: assignment.course });
@@ -62,6 +63,13 @@ export const submitAssignment = async (req, res) => {
   // Remove the replaced file only after the new data is safely saved
   if (submission.submittedFile !== oldFile) await deleteUpload(oldFile);
 
+    await notifyUsers([assignment.teacher], {
+    type: "submission",
+    title: existing ? "Submission updated" : "New submission",
+    message: `${req.user.name} ${existing ? "updated their submission for" : "submitted"} "${assignment.title}".`,
+    link: `/teacher/assignments/${assignment._id}/submissions`,
+  });
+
   res.status(existing ? 200 : 201).json({ success: true, submission: formatSubmission(submission) });
 };
 
@@ -77,7 +85,7 @@ export const getMySubmission = async (req, res) => {
 
 // GET /api/submissions/:assignmentId  (the assignment's teacher, or an admin)
 export const getAssignmentSubmissions = async (req, res) => {
-  const assignment = await Assignment.findById(req.params.assignmentId).populate("course", "title");
+  const submission = await Submission.findById(req.params.id).populate("assignment", "teacher maxMarks title");
   if (!assignment) throw new ApiError(404, "Assignment not found.");
 
   if (req.user.role !== "admin" && String(assignment.teacher) !== String(req.user._id)) {
@@ -155,6 +163,13 @@ export const gradeSubmission = async (req, res) => {
   submission.status = "graded";
   submission.gradedAt = new Date();
   await submission.save();
+
+    await notifyUsers([submission.student], {
+    type: "grade",
+    title: `Graded: ${submission.assignment.title}`,
+    message: `You scored ${submission.marks} out of ${submission.assignment.maxMarks}.`,
+    link: `/student/assignments/${submission.assignment._id}`,
+  });
 
   res.json({ success: true, submission: formatSubmission(submission) });
 };

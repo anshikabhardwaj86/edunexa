@@ -41,6 +41,7 @@ import QuizResult from "../pages/student/QuizResult";
 import MyProgress from "../pages/student/MyProgress";
 import Insights from "../pages/student/Insights";
 import Profile from "../pages/common/Profile";
+import Notifications from "../pages/common/Notifications";
 import ProtectedRoute from "./ProtectedRoute";
 import PublicOnlyRoute from "./PublicOnlyRoute";
 
@@ -74,6 +75,7 @@ export default function AppRoutes() {
           <Route path="enrollments" element={<ManageEnrollments />} />
           <Route path="categories" element={<ManageCategories />} />
           <Route path="analytics" element={<Analytics />} />
+          <Route path="notifications" element={<Notifications />} />
           <Route path="profile" element={<Profile />} />
         </Route>
       </Route>
@@ -96,6 +98,7 @@ export default function AppRoutes() {
           <Route path="quizzes/:id/edit" element={<QuizForm key="edit" />} />
           <Route path="quizzes/:id/results" element={<QuizResults />} />
           <Route path="performance" element={<StudentPerformance />} />
+          <Route path="notifications" element={<Notifications />} />
           <Route path="profile" element={<Profile />} />
         </Route>
       </Route>
@@ -115,6 +118,7 @@ export default function AppRoutes() {
           <Route path="quizzes/:id/result" element={<QuizResult />} />
           <Route path="progress" element={<MyProgress />} />
           <Route path="insights" element={<Insights />} />
+          <Route path="notifications" element={<Notifications />} />
           <Route path="profile" element={<Profile />} />
         </Route>
       </Route>
