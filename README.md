@@ -4,6 +4,13 @@
 
 **AI-Powered Learning Management System**
 *Learn Smarter. Grow Further.*
+## 🚀 Live Demo
+
+**EduNexa – AI-Powered Learning Management System**
+
+🌐 **Live Website:** [Visit EduNexa] https://edunexa-frontend-zc7l.onrender.com
+
+
 
 ![React](https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=black)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
